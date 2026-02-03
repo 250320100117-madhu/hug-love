@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Hug Day 🤗</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        color: #fff;
+        text-align: center;
+    }
+
+    .card {
+        z-index: 2;
+        background: rgba(255,255,255,0.15);
+        padding: 35px;
+        border-radius: 25px;
+        box-shadow: 0 0 25px rgba(255,255,255,0.4);
+        animation: zoomIn 2s ease;
+    }
+
+    h1 {
+        font-size: 3em;
+        text-shadow: 0 0 20px pink;
+    }
+
+    p {
+        font-size: 1.4em;
+        margin-top: 12px;
+        line-height: 1.6;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 35px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        background: #ff4081;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 0 15px #ffb6c1;
+    }
+
+    button:hover {
+        background: #ff5c93;
+    }
+
+    .hug {
+        position: absolute;
+        font-size: 30px;
+        animation: float 7s linear infinite;
+    }
+
+    @keyframes float {
+        0% { top: -10%; opacity: 1; }
+        100% { top: 110%; opacity: 0; }
+    }
+
+    @keyframes zoomIn {
+        from { transform: scale(0.6); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="hug.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>🤗 Happy Hug Day 🤗</h1>
+    <p>
+        A hug is the simplest way<br>
+        to show how much I care 💕<br><br>
+        This hug is warm 🤗<br>
+        full of love ❤️<br>
+        and meant only for YOU 🌸
+    </p>
+    <button onclick="playMusic()">Come Here 🤍</button>
+</div>
+
+<script>
+function playMusic() {
+    var song = document.getElementById("music");
+    song.playbackRate = 1.0; // gentle speed
+    song.play();
+    alert("Wrapping you in my arms 🤗❤️");
+}
+
+// Hug emoji floating animation
+setInterval(() => {
+    const hug = document.createElement("div");
+    hug.className = "hug";
+    hug.innerHTML = "🤗";
+    hug.style.left = Math.random() * 100 + "vw";
+    hug.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(hug);
+
+    setTimeout(() => {
+        hug.remove();
+    }, 7000);
+}, 500);
+</script>
+
+</body>
+</html>
